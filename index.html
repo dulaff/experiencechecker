@@ -3,37 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FF Pro Score Checker</title>
+    <title>FF Experience Checker</title>
     <style>
-        /* CSS - වෙබ් අඩවියේ පෙනුම */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0f0c29;
-            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
-            color: white;
+            font-family: 'Poppins', sans-serif;
+            background: #050505;
+            color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 30px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-            width: 350px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 75, 43, 0.3);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #333;
         }
 
-        h2 { color: #ffcc00; margin-bottom: 20px; text-transform: uppercase; }
+        h2 { color: #ffcc00; text-align: center; text-transform: uppercase; }
 
-        input {
+        label { display: block; margin-top: 15px; font-size: 14px; color: #aaa; }
+
+        input, select {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            box-sizing: border-box;
+        }
+
+        .gun-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .gun-option {
+            background: #222;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"] { width: auto; margin-right: 10px; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { opacity: 0.9; transform: scale(1.02); }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            border: 2px dashed #ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>EXPERIENCE CHECKER</h2>
+    
+    <label>K/D Ratio (උපරිම 21)</label>
+    <input type="number" id="kd" max="21" placeholder="0 - 21" step="0.01">
+    
+    <label>Headshot % (උපරිම 82)</label>
+    <input type="number" id="hs" max="82" placeholder="0 - 82">
+    
+    <label>සෙල්ලම් කරන කාලය (අවුරුදු 0 - 10)</label>
+    <input type="number" id="exp" max="10" placeholder="අවුරුදු ගණන">
+    
+    <label>දිනකට පාවිච්චි කරන වෙලාව (පැය 0 - 12)</label>
+    <input type="number" id="time" max="12" placeholder="පැය ගණන">
+
+    <label>ඔබ දක්ෂ Gun වර්ග තෝරන්න:</label>
+    <div class="gun-section">
+        <div class="gun-option"><input type="checkbox" class="gun" value="1.25"> AR Guns</div>
+        <div class="gun-option"><input type="checkbox" class="gun" value="1.25"> SMG Guns</div>
+        <div class="gun-option"><input type="checkbox" class="gun" value="1.25"> SG Guns</div>
+        <div class="gun-option"><input type="checkbox" class="gun" value="1.25"> Snipers</div>
+    </div>
+    
+    <button onclick="calculateScore()">GET MY PRO SCORE</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateScore() {
+        // Input දත්ත ලබා ගැනීම
+        let kd = Math.min(parseFloat(document.getElementById('kd').value) || 0, 21);
+        let hs = Math.min(parseFloat(document.getElementById('hs').value) || 0, 82);
+        let exp = Math.min(parseFloat(document.getElementById('exp').value) || 0, 10);
+        let time = Math.min(parseFloat(document.getElementById('time').value) || 0, 12);
+        
+        // Guns සඳහා ලකුණු
+        let gunScore = 0;
+        document.querySelectorAll('.gun:checked').forEach(c => gunScore += parseFloat(c.value));
+
+        // Logic (සමීකරණය)
+        // KD (40) + HS (30) + Exp (15) + Time (10) + Guns (5) = Total 100
+        let total = ((kd / 21) * 40) + ((hs / 82) * 30) + ((exp / 10) * 15) + ((time / 12) * 10) + gunScore;
+
+        let resDiv = document.getElementById('result');
+        resDiv.style.display = "block";
+        
+        let grade = "";
+        if (total >= 85) grade = "GOD LEVEL PLAYER 🔥👑";
+        else if (total >= 65) grade = "PRO PLAYER 😎";
+        else if (total >= 40) grade = "AVERAGE PLAYER 👍";
+        else grade = "BEGINNER / LEARNER 🌱";
+
+        resDiv.innerHTML = `ඔබේ ලකුණු මට්ටම: ${Math.round(total)}%<br>${grade}`;
+    }
+</script>
+
+</body>
+</html>
             margin: 10px 0;
             border-radius: 8px;
             border: none;
