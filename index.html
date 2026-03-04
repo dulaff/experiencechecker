@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Pro Score Checker</title>
+    <style>
+        /* CSS - වෙබ් අඩවියේ පෙනුම */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            width: 350px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 { color: #ffcc00; margin-bottom: 20px; text-transform: uppercase; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input::placeholder { color: #ccc; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: none;
+            background: #ff4b2b;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 8px;
+            display: none; /* මුලින් පෙන්වන්න එපා */
+        }
+
+        .pro { color: #00ff00; border: 2px solid #00ff00; }
+        .average { color: #ffcc00; border: 2px solid #ffcc00; }
+        .noob { color: #ff4b2b; border: 2px solid #ff4b2b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>FF PRO CHECKER</h2>
+    <p>ඔබේ Stats ඇතුළත් කරන්න</p>
+    
+    <input type="number" id="kd" placeholder="K/D Ratio (Ex: 2.5)" step="0.1">
+    <input type="number" id="hs" placeholder="Headshot % (Ex: 40)">
+    <input type="number" id="win" placeholder="Win Rate % (Ex: 15)">
+    
+    <button onclick="checkScore()">CHECK MY SCORE</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    /* JavaScript - ගණනය කිරීම් සිදු කරන ආකාරය */
+    function checkScore() {
+        let kd = parseFloat(document.getElementById('kd').value);
+        let hs = parseFloat(document.getElementById('hs').value);
+        let win = parseFloat(document.getElementById('win').value);
+        let resDiv = document.getElementById('result');
+
+        if (isNaN(kd) || isNaN(hs) || isNaN(win)) {
+            alert("කරුණාකර සියලුම විස්තර නිවැරදිව ඇතුළත් කරන්න!");
+            return;
+        }
+
+        // Pro Score Equation
+        let score = (kd * 40) + (hs * 0.5) + (win * 1);
+        resDiv.style.display = "block";
+        
+        let status = "";
+        let cssClass = "";
+
+        if (score >= 150) {
+            status = "LEGENDARY / PRO 👑";
+            cssClass = "pro";
+        } else if (score >= 80) {
+            status = "AVERAGE PLAYER 👍";
+            cssClass = "average";
+        } else {
+            status = "NEED PRACTICE (NOOB) 🌱";
+            cssClass = "noob";
+        }
+
+        resDiv.className = cssClass;
+        resDiv.innerHTML = `Score: ${Math.round(score)}<br>${status}`;
+    }
+</script>
+
+</body>
+</html>
